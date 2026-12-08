@@ -23,9 +23,13 @@ jobs:
       - name: Build standalone EXE
         run: dotnet publish RayanAfzarGameScanner.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o publish
 
-      - name: Upload EXE
+      - name: Show output files
+        shell: pwsh
+        run: Get-ChildItem publish -Recurse | Select-Object FullName,Length
+
+      - name: Upload build files
         uses: actions/upload-artifact@v4
         with:
           name: RayanAfzar-GameScanner-Windows-x64
-          path: publish/RayanAfzarGameScanner.exe
+          path: publish/**
           if-no-files-found: error
