@@ -20,7 +20,7 @@ public sealed class MainForm : Form
 {
     private readonly ListBox rootsList = new() { Dock = DockStyle.Fill, IntegralHeight = false };
     private readonly CheckedListBox driveList = new() { Dock = DockStyle.Fill, CheckOnClick = true, BorderStyle = BorderStyle.FixedSingle };
-    private readonly TextBox networkPath = new() { Width = 290, PlaceholderText = @"\\192.168.1.13\share\folder", RightToLeft = RightToLeft.No };
+    private readonly TextBox networkPath = new() { Width = 190, PlaceholderText = @"\\192.168.1.13\share\folder", RightToLeft = RightToLeft.No };
     private readonly TextBox searchBox = new() { Width = 240, PlaceholderText = "جست‌وجو در نتایج..." };
     private readonly Button scanButton = new() { Text = "▶  شروع اسکن", Width = 132, Height = 40 };
     private readonly Button pauseButton = new() { Text = "Ⅱ  مکث", Width = 100, Height = 40, Enabled = false };
@@ -98,7 +98,7 @@ public sealed class MainForm : Form
         driveButtons.Controls.Add(addDrivesButton);
         var pathTitle = SmallLabel("مسیر شبکه یا پوشه");
         var pathRow = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 42, FlowDirection = FlowDirection.RightToLeft, WrapContents = false };
-        addPathButton.Height = 32; pathRow.Controls.Add(addPathButton);
+        addPathButton.Height = 32; pathRow.Controls.Add(addPathButton); pathRow.Controls.Add(networkPath);
         var rootActions = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 42, FlowDirection = FlowDirection.RightToLeft, WrapContents = false };
         addFolderButton.Height = 32; removeRootButton.Height = 32;
         rootActions.Controls.Add(addFolderButton); rootActions.Controls.Add(removeRootButton);
@@ -110,7 +110,7 @@ public sealed class MainForm : Form
         rootPanel.Controls.Add(rootLabel);
         rootPanel.Controls.Add(rootActions);
         rootPanel.Controls.Add(pathRow);
-        rootPanel.Controls.Add(networkPath);
+        
         rootPanel.Controls.Add(pathTitle);
         rootPanel.Controls.Add(driveButtons);
         rootPanel.Controls.Add(driveTitle);
